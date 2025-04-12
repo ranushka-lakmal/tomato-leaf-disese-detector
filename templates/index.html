@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomato Leaf Disease Detection</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome for Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+  <!-- AOS Animation Library -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      font-family: 'Roboto', sans-serif;
+      color: #fff;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin-top: 50px;
+    }
+
+    .card {
+      border-radius: 20px;
+      background-color: rgba(0, 0, 0, 0.75);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    h1 {
+      color: #f39c12;
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .card-header {
+      background-color: #e74c3c;
+      color: #fff;
+      font-size: 2rem;
+      text-align: center;
+      padding: 20px 0;
+      border-radius: 15px;
+      font-weight: bold;
+      animation: slideIn 1.5s ease-in-out;
+    }
+
+    .form-control {
+      border-radius: 15px;
+      margin-bottom: 25px;
+      padding: 20px;
+      background-color: #ecf0f1;
+      border: none;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-control:focus {
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(39, 174, 96, 0.7);
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      font-size: 1.5rem;
+      padding: 15px 40px;
+      border-radius: 20px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.4s ease;
+    }
+
+    button:hover {
+      background-color: #2ecc71;
+    }
+
+    .prediction-section {
+      margin-top: 40px;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .prediction-section h2 {
+      font-size: 1.5rem;
+      color: #2980b9;
+      font-weight: 600;
+    }
+
+    .prediction-section img {
+      margin-top: 20px;
+      border-radius: 20px;
+      max-width: 80%;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .prediction-section img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card" data-aos="zoom-in">
+      <div class="card-header" data-aos="slide-up">
+        <i class="fas fa-leaf"></i> Tomato Leaf Disease Detection
+      </div>
+      <div class="card-body">
+        <h1>Upload Tomato Leaf Image</h1>
+        <form method="POST" enctype="multipart/form-data" action="/predict">
+          <div class="mb-3">
+            <input type="file" name="image" accept="image/*" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-success">Predict Disease</button>
+        </form>
+      </div>
+    </div>
+
+    {% if prediction %}
+    <div class="prediction-section" data-aos="zoom-in">
+      <h2>Prediction: {{ prediction }}</h2>
+      <img src="{{ image_path }}" alt="Uploaded Image">
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Bootstrap JS and Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+  <!-- AOS Animation JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1200,
+      easing: 'ease-in-out',
+      once: true
+    });
+  </script>
+</body>
+</html>
